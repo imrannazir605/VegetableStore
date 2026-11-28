@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VegetableStore.Mobile.Pages.AddVegetablePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Add Vegetable"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#F5F8F4">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+
+            <Label
+                Text="Vegetable Details"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#214E34" />
+
+            <Label
+                Text="Enter or update the vegetable information below."
+                FontSize="14"
+                TextColor="Gray" />
+
+            <Frame
+                Padding="16"
+                CornerRadius="14"
+                BackgroundColor="White"
+                HasShadow="False">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Vegetable Name"
+                           FontAttributes="Bold" />
+
+                    <Entry
+                        x:Name="NameEntry"
+                        Placeholder="e.g. Potato" />
+
+                    <Label Text="Price (Rs.)"
+                           FontAttributes="Bold" />
+
+                    <Entry
+                        x:Name="PriceEntry"
+                        Placeholder="Enter price"
+                        Keyboard="Numeric" />
+
+                    <Label Text="Quantity"
+                           FontAttributes="Bold" />
+
+                    <Entry
+                        x:Name="QuantityEntry"
+                        Placeholder="Enter quantity"
+                        Keyboard="Numeric" />
+
+                    <Label Text="Description"
+                           FontAttributes="Bold" />
+
+                    <Editor
+                        x:Name="DescriptionEntry"
+                        Placeholder="Describe this vegetable..."
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="80" />
+
+                    <Label Text="Advantages / Benefits"
+                           FontAttributes="Bold" />
+
+                    <Editor
+                        x:Name="BenefitsEntry"
+                        Placeholder="Enter the health benefits..."
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="80" />
+
+                    <Label Text="Disadvantages"
+                           FontAttributes="Bold" />
+
+                    <Editor
+                        x:Name="DisadvantagesEntry"
+                        Placeholder="Enter the disadvantages..."
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="80" />
+
+                    <Label Text="Nutritional Information"
+                           FontAttributes="Bold" />
+
+                    <Editor
+                        x:Name="NutritionalInfoEntry"
+                        Placeholder="Enter nutritional information..."
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="80" />
+
+                    <Label Text="Storage Tips"
+                           FontAttributes="Bold" />
+
+                    <Editor
+                        x:Name="StorageTipsEntry"
+                        Placeholder="Enter storage instructions..."
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="80" />
+
+                    <Label Text="Vegetable Image"
+                           FontAttributes="Bold" />
+
+                    <Button
+                        Text="Choose Vegetable Image"
+                        Clicked="OnChooseImageClicked"
+                        BackgroundColor="#347A46"
+                        TextColor="White"
+                        CornerRadius="10" />
+
+                    <Image
+                        Source="{Binding SelectedImage}"
+                        HeightRequest="160"
+                        WidthRequest="160"
+                        Aspect="AspectFill"
+                        HorizontalOptions="Center" />
+
+                    <Label
+                        Text="{Binding ImageStatus}"
+                        FontSize="13"
+                        TextColor="Gray" />
+
+                    <Label Text="Category"
+                           FontAttributes="Bold" />
+
+                    <Picker
+                        x:Name="CategoryPicker"
+                        Title="Select a category"
+                        ItemsSource="{Binding Categories}"
+                        ItemDisplayBinding="{Binding Name}"
+                        SelectedItem="{Binding SelectedCategory}" />
+
+                    <Button
+                        x:Name="SaveButton"
+                        Text="Save Vegetable"
+                        BackgroundColor="#267344"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        Clicked="OnSaveVegetableClicked" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

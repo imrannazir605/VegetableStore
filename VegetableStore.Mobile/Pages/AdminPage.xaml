@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VegetableStore.Mobile.Pages.AdminPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Admin Management"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#F5F8F4">
+
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="18">
+
+        <!-- Header -->
+
+        <!-- Admin dashboard header -->
+        <Grid ColumnDefinitions="*,Auto,Auto"
+              ColumnSpacing="8">
+
+                <VerticalStackLayout Spacing="4"
+                             VerticalOptions="Center">
+                    <Label
+                Text="Admin Management"
+                FontSize="23"
+                FontAttributes="Bold"
+                TextColor="#214E34"/>
+
+                    <Label
+                Text="Manage your vegetable inventory"
+                FontSize="12"
+                TextColor="Gray"/>
+                </VerticalStackLayout>
+
+                <Button
+                    Grid.Column="1"
+                    Text="+ Add Product"
+                    Clicked="OnAddProductClicked"
+                    BackgroundColor="#267344"
+                    TextColor="White"
+                    CornerRadius="10"
+                    FontSize="12"
+                    Padding="10,8"
+                    VerticalOptions="Center"/>
+
+            <Button
+            Grid.Column="2"
+            Text="Logout"
+            Clicked="OnLogoutClicked"
+            BackgroundColor="#D32F2F"
+            TextColor="White"
+            CornerRadius="10"
+            FontSize="12"
+            Padding="10,8"
+            VerticalOptions="Center"/>
+
+        </Grid>
+
+
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding LoadVegetablesCommand}">
+
+            <CollectionView ItemsSource="{Binding Vegetables}"
+                            SelectionMode="None">
+
+                <CollectionView.Header>
+                    <VerticalStackLayout Spacing="16" Padding="0,0,0,12">
+
+                        <!-- Statistics -->
+                        <Grid ColumnDefinitions="*,*"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="10"
+                              RowSpacing="10">
+
+                            <Border BackgroundColor="White"
+                                    Stroke="#E4EAE2"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="14">
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="Total Products"
+                                           TextColor="Gray"
+                                           FontSize="12"/>
+                                    <Label Text="{Binding TotalProducts}"
+                                           FontSize="25"
+                                           FontAttributes="Bold"
+                                           TextColor="#245C36"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Column="1"
+                                    BackgroundColor="White"
+                                    Stroke="#E4EAE2"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="14">
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="Total Stock"
+                                           TextColor="Gray"
+                                           FontSize="12"/>
+                                    <Label Text="{Binding TotalStock}"
+                                           FontSize="25"
+                                           FontAttributes="Bold"
+                                           TextColor="#245C36"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1"
+                                    BackgroundColor="White"
+                                    Stroke="#E4EAE2"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="14">
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="Low Stock"
+                                           TextColor="Gray"
+                                           FontSize="12"/>
+                                    <Label Text="{Binding LowStockCount}"
+                                           FontSize="25"
+                                           FontAttributes="Bold"
+                                           TextColor="#D97706"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1"
+                                    Grid.Column="1"
+                                    BackgroundColor="White"
+                                    Stroke="#E4EAE2"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="14">
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="Out of Stock"
+                                           TextColor="Gray"
+                                           FontSize="12"/>
+                                    <Label Text="{Binding OutOfStockCount}"
+                                           FontSize="25"
+                                           FontAttributes="Bold"
+                                           TextColor="#DC2626"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+
+                        <!-- Search -->
+                        <SearchBar Placeholder="Search products..."
+                                   Text="{Binding SearchText}"/>
+
+
+                        <!-- Navigate to customer order management -->
+                        <Button
+                                Text="📦 Manage Customer Orders"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                HeightRequest="52"
+                                BackgroundColor="#267344"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Clicked="OnManageOrdersClicked"/>
+
+
+                        <Label Text="All Products"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#263829"/>
+
+                    </VerticalStackLayout>
+                </CollectionView.Header>
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="20" Spacing="8">
+                        <Label Text="No vegetables found."
+                               HorizontalOptions="Center"
+                               TextColor="Gray"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                                Stroke="#E4EAE2"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12"
+                                Margin="0,0,0,12">
+
+                            <Grid ColumnDefinitions="90,*"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="12"
+                                  RowSpacing="10">
+
+                                <Image Grid.RowSpan="2"
+                                       Source="{Binding ImageUrl}"
+                                       HeightRequest="90"
+                                       WidthRequest="90"
+                                       Aspect="AspectFill"/>
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="5">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="17"
+                                           FontAttributes="Bold"
+                                           TextColor="#263829"/>
+
+                                    <Label Text="{Binding CategoryName}"
+                                           FontSize="12"
+                                           TextColor="Gray"/>
+
+                                    <Label Text="{Binding Price,
+                                        StringFormat='Price: Rs. {0:F2}'}"
+                                           FontAttributes="Bold"
+                                           TextColor="#267344"/>
+
+                                    <Label Text="{Binding StockStatus}"
+                                         FontSize="13"
+                                            FontAttributes="Bold">
+
+                                        <Label.Triggers>
+
+                                            <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Quantity}"
+                                                    Value="0">
+                                            <Setter Property="TextColor"
+                                                     Value="#DC2626"/>
+                                            </DataTrigger>
+
+                                            <DataTrigger TargetType="Label"
+                                                  Binding="{Binding Quantity}"
+                                                      Value="1">
+                                                <Setter Property="TextColor"
+                                                     Value="#D97706"/>
+                                            </DataTrigger>
+
+                                        </Label.Triggers>
+                                    </Label>
+                                </VerticalStackLayout>
+
+                                <Grid Grid.Row="1"
+                                      Grid.Column="1"
+                                      ColumnDefinitions="*,*"
+                                      ColumnSpacing="10">
+
+                                    <Button Text="Edit"
+                                            Clicked="OnEditProductClicked"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#E5F0E2"
+                                            TextColor="#245C36"
+                                            CornerRadius="8"/>
+
+                                    <Button Grid.Column="1"
+                                            Text="Delete"
+                                            Clicked="OnDeleteProductClicked"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#FCE7E7"
+                                            TextColor="#B91C1C"
+                                            CornerRadius="8"/>
+                                </Grid>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<ContentPage
+    x:Class="VegetableStore.Mobile.Pages.VegetablesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Shop"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#F5F6F8">
+
+    <Grid
+        x:Name="PageLayout"
+        RowDefinitions="Auto,*">
+
+        <!-- Reusable StoreHeader is added from code-behind -->
+
+        <!-- Products Section -->
+        <CollectionView
+            Grid.Row="1"
+            Margin="0"
+            ItemsSource="{Binding Vegetables}"
+            SelectionMode="None">
+
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout
+                    Orientation="Vertical"
+                    Span="2"
+                    HorizontalItemSpacing="12"
+                    VerticalItemSpacing="14"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Spacing="12">
+
+                    <Label
+                        Text="🥬"
+                        FontSize="45"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="{Binding Message}"
+                        FontSize="15"
+                        TextColor="#858B91"
+                        HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#ECEEF0"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="10">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="onVegetableTapped"
+                                CommandParameter="{Binding .}"/>
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <!-- Product Image -->
+                            <Border
+                                BackgroundColor="#F5F8F3"
+                                HeightRequest="125"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12">
+
+                                <Image
+                                    Source="{Binding ImageUrl}"
+                                    Aspect="AspectFit"
+                                    HeightRequest="125"
+                                    HorizontalOptions="Fill"
+                                    VerticalOptions="Fill"/>
+
+                            </Border>
+
+                            <!-- Product Name -->
+                            <Label
+                                Text="{Binding Name}"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="#252A25"
+                                LineBreakMode="TailTruncation"
+                                MaxLines="1"/>
+
+                            <!-- Category -->
+                            <Label
+                                Text="{Binding CategoryName}"
+                                FontSize="11"
+                                TextColor="#858B91"
+                                LineBreakMode="TailTruncation"
+                                MaxLines="1"/>
+
+                            <!-- Price and Quantity -->
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                                    Text="{Binding Price, StringFormat='Rs. {0:N2}'}"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="#25834A"
+                                    VerticalOptions="Center"/>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding Quantity, StringFormat='{0} left'}"
+                                    FontSize="10"
+                                    TextColor="#858B91"
+                                    VerticalOptions="Center"/>
+
+                            </Grid>
+
+                            <!-- Add to Cart -->
+                            <Button
+                                Text="Add to Cart"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                BackgroundColor="#25834A"
+                                CornerRadius="10"
+                                HeightRequest="40"
+                                Padding="5,0"
+                                Clicked="OnCartClicked"
+                                CommandParameter="{Binding .}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

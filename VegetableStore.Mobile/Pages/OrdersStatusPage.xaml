@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="VegetableStore.Mobile.Pages.OrdersStatusPage"
+    x:Name="OrdersPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Customer Orders"
+    Shell.NavBarIsVisible="True"
+    BackgroundColor="#F5F8F3">
+
+    <Grid RowDefinitions="Auto,*"
+          Padding="16"
+          RowSpacing="12">
+
+        <Button
+            Text="← Back to Home"
+            BackgroundColor="Transparent"
+            TextColor="#18392B"
+            HorizontalOptions="Start"
+            Clicked="OnBackHome"/>
+        
+        
+
+        <!-- Page heading -->
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="8">
+
+            <Label Text="Customer Orders"
+                   FontSize="25"
+                   FontAttributes="Bold"
+                   TextColor="#214E34"/>
+
+            <Label Text="View and manage orders placed by customers"
+                   FontSize="13"
+                   TextColor="Gray"/>
+
+            <Button Text="Refresh Orders"
+                    Clicked="OnRefreshClicked"
+                    BackgroundColor="#267344"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="45"/>
+
+            <Label Text="{Binding Message}"
+                   FontSize="13"
+                   TextColor="#267344"/>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="#267344"/>
+        </VerticalStackLayout>
+
+        <!-- Orders list -->
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding LoadOrdersCommand}"
+                     RefreshColor="#267344">
+
+            <CollectionView ItemsSource="{Binding Orders}"
+                            SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="20"
+                                         Spacing="8"
+                                         HorizontalOptions="Center"
+                                         VerticalOptions="Center">
+
+                        <Label Text="No orders available"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="Gray"/>
+
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate>
+
+                        <Border BackgroundColor="White"
+                                Stroke="#E1E8DF"
+                                StrokeThickness="1"
+                                Padding="15"
+                                Margin="0,0,0,12">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <!-- Order heading -->
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <Label Text="{Binding Id, StringFormat='Order #{0}'}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#214E34"/>
+
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Status}"
+                                           FontAttributes="Bold"
+                                           TextColor="#267344"
+                                           VerticalOptions="Center"/>
+
+                                </Grid>
+
+                                <BoxView HeightRequest="1"
+                                         Color="#E8EDE7"/>
+
+                                <!-- Customer information -->
+                                <Label Text="CUSTOMER"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="Gray"/>
+
+                                <Label Text="{Binding CustomerName}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#26352B"/>
+
+                                <Label Text="{Binding CustomerEmail}"
+                                       FontSize="13"
+                                       TextColor="Gray"/>
+
+                                <Label Text="{Binding CustomerPhone}"
+                                       FontSize="13"
+                                       TextColor="Gray"/>
+
+                                <!-- Delivery address -->
+                                <Label Text="DELIVERY ADDRESS"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="Gray"/>
+
+                                <Label Text="{Binding DeliveryAddress}"
+                                       FontSize="14"
+                                       TextColor="#26352B"/>
+
+                                <!-- Date -->
+                                <Label Text="{Binding OrderDate, StringFormat='Order date: {0:dd MMM yyyy, hh:mm tt}'}"
+                                       FontSize="12"
+                                       TextColor="Gray"/>
+
+                                <BoxView HeightRequest="1"
+                                         Color="#E8EDE7"/>
+
+                                <!-- Ordered vegetables -->
+                                <Label Text="ORDER ITEMS"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="Gray"/>
+
+                                <VerticalStackLayout
+                                    BindableLayout.ItemsSource="{Binding Items}"
+                                    Spacing="6">
+
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate>
+
+                                            <Grid ColumnDefinitions="*,Auto"
+                                                  ColumnSpacing="8">
+
+                                                <Label Text="{Binding VegetableName}"
+                                                       FontSize="14"
+                                                       TextColor="#26352B"/>
+
+                                                <Label Grid.Column="1"
+                                                       Text="{Binding Quantity, StringFormat='{0:0.##} kg'}"
+                                                       FontSize="14"
+                                                       TextColor="#267344"/>
+
+                                            </Grid>
+
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+
+                                </VerticalStackLayout>
+
+                                <!-- Total -->
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <Label Text="Total Amount"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="#26352B"/>
+
+                                    <Label Grid.Column="1"
+                                           Text="{Binding TotalAmount, StringFormat='Rs. {0:N2}'}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#267344"/>
+
+                                </Grid>
+
+                                <BoxView HeightRequest="1"
+                                         Color="#E8EDE7"/>
+
+                                <!-- Update status -->
+                                <Label Text="UPDATE ORDER STATUS"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="Gray"/>
+
+                                <Picker Title="Select order status"
+                                        ItemsSource="{Binding Source={x:Reference OrdersPage},
+                                                              Path=BindingContext.StatusOptions}"
+                                        SelectedItem="{Binding SelectedStatus, Mode=TwoWay}"
+                                        BackgroundColor="#F5F8F3"
+                                        TextColor="#26352B"/>
+
+                                <Button Text="Update Status"
+                                        Clicked="OnUpdateStatusClicked"
+                                        BackgroundColor="#267344"
+                                        TextColor="White"
+                                        CornerRadius="10"
+                                        HeightRequest="45"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

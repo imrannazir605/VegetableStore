@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="VegetableStore.Mobile.Pages.CheckoutPage"
+    Shell.NavBarIsVisible="False"
+    Title="Checkout"
+    BackgroundColor="#F7F8FA">
+
+    <Grid Padding="20">
+
+        <VerticalStackLayout Spacing="18"
+                             VerticalOptions="Start">
+            <Button
+              Text="← Back to Checkout"
+              BackgroundColor="Transparent"
+              TextColor="#18392B"
+              HorizontalOptions="Start"
+              Clicked="OnCheckBack"/>
+
+            <Label
+                Text="Checkout"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#18392B"/>
+
+            <Label
+                Text="Please enter your complete delivery address."
+                FontSize="15"
+                TextColor="Gray"/>
+
+            <Label
+                Text="Delivery Address"
+                FontSize="17"
+                FontAttributes="Bold"
+                TextColor="#18392B"/>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#DDDDDD"
+                StrokeThickness="1"
+                Padding="8">
+
+                <Editor
+                    Text="{Binding DeliveryAddress}"
+                    Placeholder="House number, street, area, city..."
+                    AutoSize="TextChanges"
+                    MinimumHeightRequest="110"
+                    TextColor="#18392B"
+                    BackgroundColor="White"/>
+            </Border>
+
+            <Label
+                Text="{Binding Message}"
+                TextColor="#B45309"
+                FontSize="13"/>
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="#24834B"/>
+
+
+            <Button
+    x:Name="ConfirmOrderButton"
+    Text="Confirm Order"
+    BackgroundColor="#24834B"
+    TextColor="White"
+    CornerRadius="12"
+    HeightRequest="52"
+    Clicked="OnConfirmOrderClicked"/>
+
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

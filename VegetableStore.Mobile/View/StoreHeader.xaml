@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentView
+    x:Class="VegetableStore.Mobile.Views.StoreHeader"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <VerticalStackLayout Spacing="0" BackgroundColor="White">
+
+        <!-- Brand and shopping actions -->
+        <Grid BackgroundColor="#176B43"
+              Padding="15,12"
+              ColumnDefinitions="*,Auto">
+
+            <VerticalStackLayout Spacing="2">
+                <Label Text="🥬 Vegetable Store"
+                       FontSize="21"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+
+                <Label Text="Freshness delivered to your door"
+                       FontSize="11"
+                       TextColor="#D8F3E2"/>
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="1"
+                                   Spacing="8"
+                                   VerticalOptions="Center">
+
+                <Button Text="♡"
+                        FontSize="26"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Clicked="OnWishlistClicked"/>
+
+                <Grid>
+                    <Button Text="🛒"
+                            FontSize="22"
+                            TextColor="White"
+                            BackgroundColor="Transparent"
+                            Clicked="OnCartClicked"/>
+
+                    <Border BackgroundColor="Red"
+                            StrokeThickness="0"
+                            WidthRequest="19"
+                            HeightRequest="19"
+                            StrokeShape="RoundRectangle 10"
+                            HorizontalOptions="End"
+                            VerticalOptions="Start"
+                            Margin="0,0,-2,0">
+
+                        <Label Text="{Binding CartItemCount}"
+                               FontSize="10"
+                               TextColor="White"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center"/>
+                    </Border>
+                </Grid>
+
+                <Button Text="👤"
+                        FontSize="21"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Clicked="OnAccountClicked"/>
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Search -->
+        <Grid BackgroundColor="#176B43" Padding="12,8">
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="10,0">
+
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      HeightRequest="45">
+
+                    <Label Text="⌕"
+                           FontSize="24"
+                           TextColor="#64748B"
+                           VerticalOptions="Center"/>
+
+                    <Entry x:Name="SearchEntry"
+                           Grid.Column="1"
+                           Placeholder="Search fresh vegetables..."
+                           TextColor="#263238"
+                           BackgroundColor="Transparent"
+                           TextChanged="OnSearchTextChanged"/>
+
+                    <Button Grid.Column="2"
+                            Text="Search"
+                            FontSize="12"
+                            TextColor="#176B43"
+                            BackgroundColor="Transparent"
+                            Clicked="OnSearchClicked"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Categories -->
+        <ScrollView Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never">
+
+            <HorizontalStackLayout
+                x:Name="CategoryContainer"
+                Padding="10,8"
+                Spacing="8"/>
+        </ScrollView>
+
+        <!-- Subcategory dropdown -->
+        <Border x:Name="DropdownPanel"
+                IsVisible="False"
+                Stroke="#E5E7EB"
+                BackgroundColor="White"
+                Padding="12"
+                Margin="10,0,10,8">
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label x:Name="DropdownTitle"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#176B43"/>
+
+                <FlexLayout x:Name="SubcategoryContainer"
+                            Direction="Row"
+                            Wrap="Wrap"/>
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentView>

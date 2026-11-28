@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="VegetableStore.Api/VegetableStore.Api.csproj" />
+  <Project Path="VegetableStore.Mobile/VegetableStore.Mobile.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

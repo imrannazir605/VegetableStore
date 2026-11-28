@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VegetableStore.Mobile.Pages.CartPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="My Cart"
+    BackgroundColor="#F5F8F3"
+    Shell.NavBarIsVisible="False">
+    
+
+    <Grid Padding="20" RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="5">
+            <Button
+                Text="← Back to Cart"
+                BackgroundColor="Transparent"
+                TextColor="#18392B"
+                HorizontalOptions="Start"
+                Clicked="OnBackClicked"/>
+            <Label
+                Text="My Shopping Cart"
+                FontSize="27"
+                FontAttributes="Bold"
+                TextColor="#263829"/>
+
+            <Label
+                Text="{Binding TotalItems, StringFormat='You have {0} items in your cart'}"
+                FontSize="14"
+                TextColor="Gray"/>
+        </VerticalStackLayout>
+
+        <!-- Cart Items -->
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding Items}"
+            Margin="0,20">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Spacing="12">
+
+                    <Label
+                        Text="🛒"
+                        FontSize="55"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="Your cart is empty"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#263829"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="Add some fresh vegetables to get started."
+                        FontSize="14"
+                        TextColor="Gray"
+                        HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#E5EAE2"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="12"
+                        Margin="0,0,0,12">
+
+                        <Grid
+                            ColumnDefinitions="85,*,Auto"
+                            ColumnSpacing="12">
+
+                            <Image
+                                Grid.Column="0"
+                                Source="{Binding ImageUrl}"
+                                Aspect="AspectFill"
+                                HeightRequest="85"
+                                WidthRequest="85"/>
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                VerticalOptions="Center"
+                                Spacing="5">
+
+                                <Label
+                                    Text="{Binding Name}"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="#263829"/>
+
+                                <Label
+                                    Text="{Binding Price, StringFormat='Rs. {0:N2}'}"
+                                    FontSize="14"
+                                    TextColor="#39834B"/>
+
+                                <Label
+                                    Text="{Binding TotalPrice, StringFormat='Total: Rs. {0:N2}'}"
+                                    FontSize="13"
+                                    TextColor="Gray"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout
+                                Grid.Column="2"
+                                VerticalOptions="Center"
+                                Spacing="8">
+
+                                <HorizontalStackLayout
+                                    Spacing="8"
+                                    HorizontalOptions="Center">
+
+                                    <Button
+                                        Text="-"
+                                        WidthRequest="32"
+                                        HeightRequest="32"
+                                        Padding="0"
+                                        CornerRadius="16"
+                                        BackgroundColor="#E8F2E8"
+                                        TextColor="#263829"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnDecreaseClicked"/>
+
+                                    <Label
+                                        Text="{Binding Quantity}"
+                                        VerticalOptions="Center"
+                                        FontAttributes="Bold"
+                                        TextColor="#263829"/>
+
+                                    <Button
+                                        Text="+"
+                                        WidthRequest="32"
+                                        HeightRequest="32"
+                                        Padding="0"
+                                        CornerRadius="16"
+                                        BackgroundColor="#E8F2E8"
+                                        TextColor="#263829"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnIncreaseClicked"/>
+                                </HorizontalStackLayout>
+
+                                <Button
+                                    Text="Remove"
+                                    FontSize="11"
+                                    Padding="5,2"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#D9534F"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnRemoveClicked"/>
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Bottom Summary -->
+        <Border
+            Grid.Row="2"
+            BackgroundColor="White"
+            Stroke="#E5EAE2"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 18"
+            Padding="18">
+
+            <VerticalStackLayout Spacing="12">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                        Text="Subtotal"
+                        TextColor="Gray"
+                        FontSize="15"/>
+
+                    <Label
+                        Grid.Column="1"
+                        Text="{Binding GrandTotal, StringFormat='Rs. {0:N2}'}"
+                        TextColor="#263829"
+                        FontAttributes="Bold"
+                        FontSize="16"/>
+                </Grid>
+
+                <BoxView
+                    HeightRequest="1"
+                    Color="#E5EAE2"/>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                        Text="Grand Total"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#263829"/>
+
+                    <Label
+                        Grid.Column="1"
+                        Text="{Binding GrandTotal, StringFormat='Rs. {0:N2}'}"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#39834B"/>
+                </Grid>
+
+                <Button
+                    Text="Proceed to Checkout"
+                    HeightRequest="52"
+                    CornerRadius="14"
+                    BackgroundColor="#39834B"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Clicked="OnCheckoutClicked"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="VegetableStore.Mobile.Pages.VegetableDetailsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Vegetable Details"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#F5F7F2">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Button
+                Text="← Back to Details page"
+                BackgroundColor="Transparent"
+                TextColor="#18392B"
+                HorizontalOptions="Start"
+                Padding="0"
+                Clicked="OnBackHome"/>
+
+            <!-- Product Image -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5EAE1"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 18"
+                Padding="12">
+
+                <Image
+                    Source="{Binding ImageUrl}"
+                    HeightRequest="250"
+                    Aspect="AspectFit"/>
+            </Border>
+
+            <!-- Product Name and Category -->
+            <VerticalStackLayout Spacing="5">
+
+                <Label
+                    Text="{Binding Name}"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    TextColor="#245C36"/>
+
+                <Label
+                    Text="{Binding CategoryName}"
+                    FontSize="15"
+                    TextColor="#899487"/>
+
+            </VerticalStackLayout>
+
+            <!-- Price and Stock ONLY -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="18">
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5EAE1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14">
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Price" TextColor="Gray"/>
+
+                        <Label
+                            Text="{Binding Price, StringFormat='Rs. {0:N2}'}"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#347A46"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#E5EAE1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14">
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Available Stock" TextColor="Gray"/>
+
+                        <Label
+                            Text="{Binding Quantity}"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#245C36"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Description -->
+            <Border BackgroundColor="White"
+                    Stroke="#E5EAE1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="About This Vegetable"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#245C36"/>
+
+                    <Label Text="{Binding Description}"
+                           FontSize="14"
+                           TextColor="#555555"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Benefits -->
+            <Border BackgroundColor="White"
+                    Stroke="#E5EAE1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Health Benefits"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#245C36"/>
+
+                    <Label Text="{Binding Benefits}"
+                           FontSize="14"
+                           TextColor="#555555"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Disadvantages -->
+            <Border BackgroundColor="White"
+                    Stroke="#E5EAE1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Precautions"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#245C36"/>
+
+                    <Label Text="{Binding Disadvantages}"
+                           FontSize="14"
+                           TextColor="#555555"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Nutritional Information -->
+            <Border BackgroundColor="White"
+                    Stroke="#E5EAE1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Nutritional Information"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#245C36"/>
+
+                    <Label Text="{Binding NutritionalInfo}"
+                           FontSize="14"
+                           TextColor="#555555"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Storage Tips -->
+            <Border BackgroundColor="White"
+                    Stroke="#E5EAE1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Storage Tips"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#245C36"/>
+
+                    <Label Text="{Binding StorageTips}"
+                           FontSize="14"
+                           TextColor="#555555"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

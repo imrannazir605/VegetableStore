@@ -1,0 +1,299 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="VegetableStore.Mobile.Pages.MainPage"
+    Shell.NavBarIsVisible="False"
+    Title="Home"
+    BackgroundColor="#F5F7F2">
+
+    <Grid x:Name="PageLayout"
+          RowDefinitions="Auto,*">
+
+        <!-- StoreHeader is added from MainPage.xaml.cs -->
+
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding DisplayedVegetables}"
+            SelectionMode="None">
+
+        <CollectionView.ItemsLayout>
+            <GridItemsLayout
+                Orientation="Vertical"
+                Span="2"
+                HorizontalItemSpacing="12"
+                VerticalItemSpacing="14"/>
+        </CollectionView.ItemsLayout>
+
+        <!-- HEADER -->
+        <CollectionView.Header>
+            <VerticalStackLayout
+                Padding="18,14,18,5"
+                Spacing="13">
+
+                <!-- Store Name -->
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <VerticalStackLayout Spacing="2">
+                        <Label
+                            Text="🥬 VEGETABLE STORE"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="#25834A"/>
+
+                        <Label
+                            Text="Freshness Starts Here!"
+                            FontSize="23"
+                            FontAttributes="Bold"
+                            TextColor="#203D29"/>
+
+                        <Label
+                            Text="Fresh vegetables, delivered with care."
+                            FontSize="12"
+                            TextColor="#858585"/>
+                    </VerticalStackLayout>
+
+                    <Border
+                        Grid.Column="1"
+                        BackgroundColor="#E5F1E5"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 13"
+                        Padding="10"
+                        VerticalOptions="Center">
+
+                        <Label
+                            Text="🌿"
+                            FontSize="26"/>
+                    </Border>
+                </Grid>
+
+                <!-- Compact Promotional Banner -->
+                <Border
+                    BackgroundColor="#198754"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="14">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout
+                            Spacing="4"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="FRESH &amp; NATURAL"
+                                FontSize="10"
+                                FontAttributes="Bold"
+                                TextColor="#D1FAE5"/>
+
+                            <Label
+                                Text="Eat Fresh. Live Better."
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="White"/>
+
+                            <Label
+                                Text="Healthy choices for your family."
+                                FontSize="11"
+                                TextColor="#E4F5E8"/>
+                        </VerticalStackLayout>
+
+                        <Label
+                            Grid.Column="1"
+                            Text="🥦"
+                            FontSize="43"
+                            VerticalOptions="Center"
+                            Margin="8,0,2,0"/>
+                    </Grid>
+                </Border>
+
+
+                <!-- Section Heading -->
+                <Grid ColumnDefinitions="*,Auto"
+                    VerticalOptions="Center">
+
+                    <VerticalStackLayout Spacing="3">
+                        <Label
+                            Text="Fresh Vegetables"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#263829"/>       
+
+                        <Label
+                            Text="Choose fresh ingredients for your family"
+                            FontSize="11"
+                            TextColor="#888888"/>
+                    </VerticalStackLayout>
+
+                    <Label
+                            Grid.Column="1"
+                            Text="View All  →"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            TextColor="#25834A"
+                            VerticalOptions="Center">
+
+                    <Label.GestureRecognizers>
+                            <TapGestureRecognizer
+                            Tapped="OnBrowseVegetablesClicked"/>
+                                    </Label.GestureRecognizers>
+
+                    </Label>
+
+                </Grid>
+
+
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <!-- PRODUCT CARDS -->
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E9EDE7"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 17"
+                    Padding="9">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <!-- Image and Wishlist -->
+                        <Grid HeightRequest="132">
+
+                            <Border
+                                BackgroundColor="#F4F7F1"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12">
+
+                                <Image
+                                    Source="{Binding ImageUrl}"
+                                    Aspect="AspectFit"
+                                    Margin="7"/>
+                            </Border>
+
+                            <!-- Wishlist Heart -->
+                            <Border
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                Margin="6"
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="Ellipse"
+                                WidthRequest="32"
+                                HeightRequest="32">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        CommandParameter="{Binding .}"
+                                        Tapped="OnAddToWishlistClicked"/>
+                                </Border.GestureRecognizers>
+
+                                <Label
+                                    Text="♡"
+                                    FontSize="22"
+                                    TextColor="#E34D61"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+                            </Border>
+
+                        </Grid>
+
+                        <!-- Product Name -->
+                        <Label
+                            Text="{Binding Name}"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#263829"
+                            MaxLines="1"
+                            LineBreakMode="TailTruncation"/>
+
+                        <!-- Price and Stock -->
+                        <VerticalStackLayout Spacing="3">
+
+                            <Label
+                                Text="{Binding Price, StringFormat='Rs. {0:N2}'}"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="#25834A"/>
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                                    Text="Stock available"
+                                    FontSize="10"
+                                    TextColor="#929292"
+                                    VerticalOptions="Center"/>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding Quantity, StringFormat='{0} kg'}"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="#347A46"
+                                    VerticalOptions="Center"/>
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                        <!-- Add to Cart -->
+                        <Button
+                            Text="🛒  Add to Cart"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            BackgroundColor="#25834A"
+                            CornerRadius="10"
+                            HeightRequest="39"
+                            Padding="5,0"
+                            CommandParameter="{Binding .}"
+                            Clicked="OnAddToCartClicked"/>
+
+                    </VerticalStackLayout>
+
+                    <!-- Open Product Details -->
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer
+                            CommandParameter="{Binding .}"
+                            Tapped="OnMainpagedTapped"/>
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+
+        <CollectionView.Footer>
+            <VerticalStackLayout
+        Padding="18,25,18,30"
+        Spacing="8">
+
+                <BoxView
+            HeightRequest="1"
+            Color="#E5EAE2"/>
+
+                <Label
+            Text="💚 Fresh Food, Happy Life"
+            FontSize="16"
+            FontAttributes="Bold"
+            TextColor="#245C36"
+            HorizontalTextAlignment="Center"/>
+
+                <Label
+            Text="Thank you for shopping with Vegetable Store."
+            FontSize="11"
+            TextColor="#888888"
+            HorizontalTextAlignment="Center"/>
+
+            </VerticalStackLayout>
+        </CollectionView.Footer>
+
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

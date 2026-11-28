@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "VegetableStore.Api\\VegetableStore.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "VegetableStore.Mobile\\VegetableStore.Mobile.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="VegetableStore.Mobile.Pages.LoginPage"
+    Shell.NavBarIsVisible="False"
+    Title="Login"
+    BackgroundColor="#F4F7F2">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28,45" Spacing="22">
+
+            <Label Text="🥬"
+                   FontSize="55"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Welcome Back!"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#245C35"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Login to your Vegetable Store account"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"/>
+
+            <VerticalStackLayout Spacing="7">
+                <Label Text="Email Address"
+                       TextColor="#333333"
+                       FontAttributes="Bold"/>
+                <Entry x:Name="EmailEntry"
+                       Placeholder="Enter your email"
+                       Keyboard="Email"
+                       BackgroundColor="White"
+                       TextColor="#222222"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="7">
+                <Label Text="Password"
+                       TextColor="#333333"
+                       FontAttributes="Bold"/>
+                <Entry x:Name="PasswordEntry"
+                       Placeholder="Enter your password"
+                       IsPassword="True"
+                       BackgroundColor="White"
+                       TextColor="#222222"/>
+            </VerticalStackLayout>
+                    <Button Text="Forgot Password?"
+                     Clicked="OnForgotPasswordClicked"
+                     BackgroundColor="Transparent"
+                     TextColor="#2E7D32"
+                     FontAttributes="Bold"
+                     HorizontalOptions="End"
+                     Padding="5,0"/>
+
+
+            <Label x:Name="MessageLabel"
+                   TextColor="Red"
+                   IsVisible="False"/>
+
+            <Button Text="Login"
+                    Clicked="OnLoginClicked"
+                    BackgroundColor="#2E7D32"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="52"/>
+
+         
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="5">
+
+                <Label Text="Don't have an account?"
+                       TextColor="Gray"
+                       VerticalOptions="Center"/>
+
+                <Button Text="Register"
+                        Clicked="OnRegisterClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="#2E7D32"
+                        Padding="4,0"
+                        FontAttributes="Bold"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+  
+
+    </ScrollView>
+</ContentPage>

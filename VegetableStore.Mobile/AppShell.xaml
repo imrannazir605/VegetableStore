@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Shell
+    x:Class="VegetableStore.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Vegetable Store"
+    FlyoutBehavior="Flyout">
+
+    <TabBar>
+
+        <ShellContent
+            x:Name="Home"
+            Title="Home"
+            Route="mainpage" />
+
+        <ShellContent
+            x:Name="Profile"
+            Title="Profile"
+            Route="account" />
+
+        <ShellContent
+            x:Name="Shop"
+            Title="Shop"
+            Route="VegetablesPage" />
+
+        <ShellContent
+            x:Name="Cart"
+            Title="Cart"
+            Route="cart" />
+
+        <ShellContent
+            x:Name="OrderHistory"
+            Title="My Orders"
+            Route="order-history" />
+
+    </TabBar>
+
+    <!-- Shell menu action -->
+    <MenuItem
+        Text="Logout"
+        Clicked="OnLogoutClicked" />
+
+</Shell>

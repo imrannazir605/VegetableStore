@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="VegetableStore.Mobile.Pages.VerifyOtpPage"
+    Title="Verify Email"
+    BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="22"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Verify Your Email"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#172554"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Enter the six-digit code sent to your email address."
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalTextAlignment="Center"/>
+
+            <Entry
+                x:Name="OtpEntry"
+                Placeholder="Enter 6-digit OTP"
+                Keyboard="Numeric"
+                MaxLength="6"
+                HorizontalTextAlignment="Center"
+                FontSize="22"/>
+
+            <Button
+                x:Name="VerifyButton"
+                Text="Verify OTP"
+                BackgroundColor="#16A34A"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="52"
+                Clicked="OnVerifyOtpClicked"/>
+
+            <Label
+                x:Name="MessageLabel"
+                IsVisible="False"
+                FontSize="13"
+                HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
